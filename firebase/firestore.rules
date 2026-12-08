@@ -1,0 +1,52 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.token.owner == true;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /vault/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /payments/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /ledger/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /audit/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /policies/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /payees/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /agents/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /daily/{docId} {
+      allow read: if isOwner();
+    }
+
+    match /topup_intents/{docId} {
+      allow read: if isOwner();
+    }
+
+    // agent_tokens, idempotency, velocity, counters: no client access (deny by default)
+
+  }
+}
