@@ -1,0 +1,37 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.json.key
+.agents/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / frontend
+node_modules/
+dist/
+
+# Local data / emulators
+data/
+.firebase/
+*-debug.log
+firestore-debug.log
+ui-debug.log
+emulator*.log
+firebase/firebase.emu.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
